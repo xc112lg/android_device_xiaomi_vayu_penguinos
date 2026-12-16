@@ -68,6 +68,12 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 TARGET_KERNEL_SOURCE := kernel/xiaomi/vayu
 TARGET_KERNEL_CONFIG := vayu_defconfig
 TARGET_KERNEL_CLANG_VERSION := r563880c
+ifeq ($(TARGET_PRODUCT),aospa_vayu)
+TARGET_KERNEL_VERSION := 4.14
+KERNEL_CLANG_VERSION := $(TARGET_KERNEL_CLANG_VERSION)
+KERNEL_FULL_LLVM := true
+TARGET_TAP_TO_WAKE_NODE := /sys/touchpanel/double_tap
+endif
 
 # Media
 TARGET_USES_ION := true
@@ -124,7 +130,15 @@ ENABLE_VENDOR_RIL_SERVICE := true
 VENDOR_SECURITY_PATCH := 2025-04-01
 
 # Sepolicy
+ifeq ($(TARGET_PRODUCT),aospa_vayu)
+TARGET_EXCLUDE_QCOM_SEPOLICY := true
+include device/qcom/sepolicy_vndr/legacy-um/SEPolicy.mk
+include device/qcom/common/sepolicy/SEPolicy.mk
+# Keep the common system policy and use the legacy tree for vendor policy.
+BOARD_VENDOR_SEPOLICY_DIRS := $(filter-out $(COMMON_SEPOLICY_PATH)/generic/vendor/% $(COMMON_SEPOLICY_PATH)/qva/vendor/%,$(BOARD_VENDOR_SEPOLICY_DIRS))
+else
 include device/qcom/sepolicy_vndr/SEPolicy.mk
+endif
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 include device/lineage/sepolicy/libion/sepolicy.mk
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private

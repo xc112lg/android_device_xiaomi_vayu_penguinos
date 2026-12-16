@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="config_enableKeyHandler">true</bool>
+    <!-- Linux KEY_WAKEUP scan code reported by the Novatek touchscreen. -->
+    <integer name="config_doubleTapKeyCode">143</integer>
+    <integer name="config_doubleTapDefault">1</integer>
+</resources>

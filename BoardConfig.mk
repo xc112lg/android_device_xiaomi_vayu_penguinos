@@ -73,6 +73,8 @@ TARGET_KERNEL_VERSION := 4.14
 KERNEL_CLANG_VERSION := $(TARGET_KERNEL_CLANG_VERSION)
 KERNEL_FULL_LLVM := true
 TARGET_TAP_TO_WAKE_NODE := /sys/touchpanel/double_tap
+$(call soong_config_set,rmnetctl,old_rmnet_data,true)
+$(call soong_config_set,tinycompress,enable_extended_compress_format,true)
 endif
 
 # Media
@@ -136,6 +138,7 @@ include device/qcom/sepolicy_vndr/legacy-um/SEPolicy.mk
 include device/qcom/common/sepolicy/SEPolicy.mk
 # Keep the common system policy and use the legacy tree for vendor policy.
 BOARD_VENDOR_SEPOLICY_DIRS := $(filter-out $(COMMON_SEPOLICY_PATH)/generic/vendor/% $(COMMON_SEPOLICY_PATH)/qva/vendor/%,$(BOARD_VENDOR_SEPOLICY_DIRS))
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/aospa_vendor
 else
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 endif
@@ -163,6 +166,9 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml \
     hardware/xiaomi/vintf/xiaomi_framework_compatibility_matrix.xml \
     $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml
+ifeq ($(TARGET_PRODUCT),aospa_vayu)
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += vendor/aospa/target/config/aospa_vendor_framework_compatibility_matrix.xml
+endif
 
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/configs/vintf/manifest.xml
 DEVICE_MATRIX_FILE += hardware/qcom-caf/common/compatibility_matrix.xml

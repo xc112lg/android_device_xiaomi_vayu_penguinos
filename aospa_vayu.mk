@@ -15,6 +15,9 @@ PRODUCT_MODEL := POCO X3 Pro
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 TARGET_BOOT_ANIMATION_RES := 1080
 
+# vayu still uses its downstream 4.14 kernel with the FCM 7 vendor manifest.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 PRODUCT_PACKAGES += VayuOffscreenGestureOverlay
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
